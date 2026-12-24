@@ -1,0 +1,9 @@
+{
+  "algo": "evolucao",
+  "level": "impossivel",
+  "view": "precisa",
+  "recipe": 4,
+  "seed": 2,
+  "timesteps": 4500000000,
+  "from_run": "longo-evolucao-2"
+}

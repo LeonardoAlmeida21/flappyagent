@@ -12,5 +12,5 @@ Flappy-bird-python/
 
 # So vao para o GitHub as copias dos agentes que agent.watch mostra
 runs/teste-curto-*/
-runs/*/agent_*
+runs/**/agent_*
 Thumbs.db

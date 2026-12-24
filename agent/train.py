@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import sys
 import time
 from collections.abc import Callable
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -19,9 +21,9 @@ from .fast import FastVecEnv, level_gap, play_fast
 from .players import LIBRARY
 from .runs import ALGOS, RUNS_DIR, RunError, best_entry, load_history, load_info, save_history, save_info
 
-RECIPE = 3  # muda quando a forma de treinar muda, para nao misturar treinos diferentes
+RECIPE = 4  # muda quando a forma de treinar muda, para nao misturar treinos diferentes
 # Quanto cada tecnica precisa. A evolucao precisa de muitas mais decisoes, mas sao muito mais rapidas.
-DECISIONS = {"ppo": 4_000_000, "dqn": 8_000_000, "evolucao": 1_500_000_000}
+DECISIONS = {"ppo": 20_000_000, "dqn": 5_000_000, "evolucao": 1_500_000_000}
 
 
 def evaluation_moments(timesteps: int, evals: int) -> list[int]:
@@ -59,6 +61,20 @@ class Recorder:
         )
 
 
+@contextmanager
+def steady_brain(model):
+    """No DQN, joga e guarda a media dos ultimos ajustes, que oscila muito menos do que o ultimo."""
+    if not isinstance(model, DQN):
+        yield
+        return
+    latest = copy.deepcopy(model.q_net.state_dict())
+    model.q_net.load_state_dict(model.q_net_target.state_dict())
+    try:
+        yield
+    finally:
+        model.q_net.load_state_dict(latest)
+
+
 class EvaluateAndSave(BaseCallback):
     """Liga o Recorder aos treinos da biblioteca (PPO e DQN)."""
 
@@ -67,7 +83,8 @@ class EvaluateAndSave(BaseCallback):
         self.recorder = recorder
 
     def _record(self) -> None:
-        self.recorder.record(self.num_timesteps, model_policy(self.model), self.model.save, ".zip")
+        with steady_brain(self.model):
+            self.recorder.record(self.num_timesteps, model_policy(self.model), self.model.save, ".zip")
 
     def _on_training_start(self) -> None:
         self._record()
@@ -85,26 +102,33 @@ class EvaluateAndSave(BaseCallback):
         return True
 
 
-def shrinking(start: float, share: float):
-    """Ajustes cada vez mais pequenos, ate `share` do inicial, para o agente assentar no fim."""
-    return lambda remaining: start * max(remaining, share)
+def shrinking(start: float, share: float, power: int = 1):
+    """Ajustes cada vez mais pequenos, ate `share` do inicial, para o agente assentar no fim.
+
+    Com `power` maior, encolhem mais depressa no inicio.
+    """
+    return lambda remaining: start * max(remaining**power, share)
 
 
-def new_model(algo: str, gap: int, view: str, seed: int, fine: bool):
-    """Um agente novo. `fine`: ajustes mais pequenos e com mais jogos de cada vez, para afinar um que ja joga."""
+def new_model(algo: str, gap: int, view: str, seed: int, champion=None):
+    """Um agente novo. Com `champion`, comeca com o cerebro dele e faz ajustes mais pequenos."""
+    fine = champion is not None
     if algo == "ppo":
+        # Tres camadas de neuronios ReLU acertam muito melhor nas bordas do que duas de tanh.
+        brain = champion.policy_kwargs if fine else {"net_arch": [128, 128, 128], "activation_fn": torch.nn.ReLU}
         return PPO(
-            "MlpPolicy", FastVecEnv(64 if fine else 16, gap, view, seed), policy_kwargs={"net_arch": [64, 64]},
-            n_steps=256, batch_size=2048 if fine else 256, n_epochs=10,
-            learning_rate=shrinking(3e-4 if fine else 1e-3, 0.03), gamma=0.99, seed=seed, device="cpu",
+            "MlpPolicy", FastVecEnv(64, gap, view, seed), policy_kwargs=brain,
+            n_steps=256, batch_size=2048 if fine else 1024, n_epochs=10,
+            learning_rate=shrinking(3e-4 if fine else 1e-3, 0.03, power=2), gamma=0.99,
+            target_kl=0.02,  # trava mudancas bruscas, que faziam o agente desaprender seed=seed, device="cpu",
         )
     # Com os pontos do jogo, saltar ou nao vale quase o mesmo e a diferenca perde-se no ruido.
     # Contando so as batidas, o que sobra e exatamente essa diferenca.
     envs = FastVecEnv(64, gap, view, seed, crash_only=True)
     return DQN(
-        "MlpPolicy", envs, policy_kwargs={"net_arch": [128, 128]},
-        learning_rate=shrinking(3e-4 if fine else 1e-3, 0.02), buffer_size=400_000,
-        learning_starts=5_000, batch_size=256, gamma=0.97, train_freq=1, gradient_steps=4,
+        "MlpPolicy", envs, policy_kwargs=champion.policy_kwargs if fine else {"net_arch": [128, 128, 128]},
+        learning_rate=shrinking(3e-4 if fine else 1e-3, 0.02), buffer_size=4_000_000,
+        learning_starts=5_000, batch_size=1024, gamma=0.97, train_freq=1, gradient_steps=4,
         tau=0.01, target_update_interval=64,
         # Saltar ao acaso metade das vezes acaba logo no teto, por isso explora pouco e por pouco tempo.
         exploration_initial_eps=0.01 if fine else 0.3, exploration_final_eps=0.01, exploration_fraction=0.1,
@@ -157,9 +181,10 @@ def train(
         evolve(recorder, timesteps, seed, level, view, np.load(start)["weights"] if start else None)
         return run_dir
 
-    model = new_model(algo, level_gap(level), view, seed, fine=start is not None)
-    if start:
-        model.policy.load_state_dict(LIBRARY[algo].load(start, device="cpu").policy.state_dict())
+    champion = LIBRARY[algo].load(start, device="cpu") if start else None
+    model = new_model(algo, level_gap(level), view, seed, champion)
+    if champion:
+        model.policy.load_state_dict(champion.policy.state_dict())
     model.learn(timesteps, callback=EvaluateAndSave(recorder))
     return run_dir
 

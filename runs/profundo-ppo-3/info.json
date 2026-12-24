@@ -1,0 +1,9 @@
+{
+  "algo": "ppo",
+  "level": "dificil",
+  "view": "precisa",
+  "recipe": 4,
+  "seed": 3,
+  "timesteps": 20000000,
+  "from_run": null
+}

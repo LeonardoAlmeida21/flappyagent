@@ -1,0 +1,9 @@
+{
+  "algo": "dqn",
+  "level": "impossivel",
+  "view": "precisa",
+  "recipe": 4,
+  "seed": 3,
+  "timesteps": 8000000,
+  "from_run": null
+}

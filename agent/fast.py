@@ -20,10 +20,16 @@ RULES = GameConfig()
 PIPES = 1 + int(RULES.max_episode_steps * RULES.game_speed // RULES.pipe_spacing) + 2
 
 
-def pipes_from_seed(seed: int) -> list[int]:
+def max_pipes(rules: GameConfig = RULES) -> int:
+    """Quantos tubos passa quem joga ate ao fim sem bater."""
+    travelled = rules.game_speed * rules.max_episode_steps + rules.bird_x - rules.initial_pipe_x - rules.pipe_width
+    return int(np.ceil(travelled / rules.pipe_spacing))
+
+
+def pipes_from_seed(seed: int, n: int = PIPES) -> list[int]:
     """Os mesmos tubos que o jogo verdadeiro cria com esta seed."""
     rng = random.Random(seed)
-    return [rng.randint(RULES.min_pipe_size, RULES.max_pipe_size) for _ in range(PIPES)]
+    return [rng.randint(RULES.min_pipe_size, RULES.max_pipe_size) for _ in range(n)]
 
 
 def practice_pipes(rng: np.random.Generator, n: int) -> np.ndarray:
@@ -40,18 +46,19 @@ def practice_pipes(rng: np.random.Generator, n: int) -> np.ndarray:
 
 
 class FastGames:
-    def __init__(self, pipes: np.ndarray, gaps: np.ndarray) -> None:
+    def __init__(self, pipes: np.ndarray, gaps: np.ndarray, rules: GameConfig = RULES) -> None:
+        self.rules = rules
         self.pipes = np.asarray(pipes)
         self.gaps = np.asarray(gaps, dtype=float)
         n = len(self.pipes)
-        self.y = np.full(n, RULES.screen_height / 2)
+        self.y = np.full(n, self.rules.screen_height / 2)
         self.speed = np.zeros(n)
         self.steps = np.zeros(n, dtype=int)
         self.score = np.zeros(n, dtype=int)
 
     def restart(self, i: np.ndarray, pipes: np.ndarray) -> None:
         self.pipes[i] = pipes
-        self.y[i], self.speed[i], self.steps[i], self.score[i] = RULES.screen_height / 2, 0, 0, 0
+        self.y[i], self.speed[i], self.steps[i], self.score[i] = self.rules.screen_height / 2, 0, 0, 0
 
     def keep(self, mask: np.ndarray) -> None:
         """Continua so com alguns dos jogos."""
@@ -61,30 +68,30 @@ class FastGames:
     def _next_pipe(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Distancia ao proximo tubo e bordas da abertura."""
         # O tubo com o numero `score` e sempre o primeiro que ainda nao passou.
-        x = RULES.initial_pipe_x + RULES.pipe_spacing * self.score - RULES.game_speed * self.steps
-        bottom = RULES.screen_height - self.pipes[np.arange(len(self.pipes)), self.score]
-        return x - RULES.bird_x, bottom - self.gaps, bottom.astype(float)
+        x = self.rules.initial_pipe_x + self.rules.pipe_spacing * self.score - self.rules.game_speed * self.steps
+        bottom = self.rules.screen_height - self.pipes[np.arange(len(self.pipes)), self.score]
+        return x - self.rules.bird_x, bottom - self.gaps, bottom.astype(float)
 
     def observe(self) -> np.ndarray:
         distance, top, bottom = self._next_pipe()
-        ground = RULES.ground_y - (self.y + RULES.bird_height)
+        ground = self.rules.ground_y - (self.y + self.rules.bird_height)
         return np.stack([self.y, self.speed, distance, top, bottom, ground], axis=-1).astype(np.float32)
 
     def step(self, actions: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """Devolve pontos, quem bateu e quem chegou ao fim."""
-        self.speed = np.where(actions == 1, -RULES.flap_strength, self.speed) + RULES.gravity
+        self.speed = np.where(actions == 1, -self.rules.flap_strength, self.speed) + self.rules.gravity
         self.y = self.y + self.speed
         self.steps = self.steps + 1
         distance, _, _ = self._next_pipe()
-        passed = distance + RULES.pipe_width < 0
+        passed = distance + self.rules.pipe_width < 0
         self.score = self.score + passed
         distance, top, bottom = self._next_pipe()
-        low = self.y + RULES.bird_height
-        crashed = (self.y <= 0) | (low >= RULES.ground_y)
-        at_pipe = distance < RULES.bird_width
+        low = self.y + self.rules.bird_height
+        crashed = (self.y <= 0) | (low >= self.rules.ground_y)
+        at_pipe = distance < self.rules.bird_width
         crashed |= at_pipe & ((self.y < top) | (low > bottom))
-        points = RULES.reward_alive + RULES.reward_pipe * passed + RULES.reward_collision * crashed
-        return points, crashed, self.steps >= RULES.max_episode_steps
+        points = self.rules.reward_alive + self.rules.reward_pipe * passed + self.rules.reward_collision * crashed
+        return points, crashed, self.steps >= self.rules.max_episode_steps
 
 
 class FastVecEnv(VecEnv):
@@ -144,11 +151,12 @@ def level_gap(level: str) -> int:
     return LEVELS[level].get("pipe_gap", RULES.pipe_gap)
 
 
-def play_fast(policy: Policy, seeds: Iterable[int], level: str, view: str = "precisa") -> list[int]:
+def play_fast(policy: Policy, seeds: Iterable[int], level: str, view: str = "precisa", **changes) -> list[int]:
     """O mesmo que evaluate.play_games, mas muito mais depressa."""
     eyes = make_env(level, view)
-    pipes = np.array([pipes_from_seed(int(seed)) for seed in seeds])
-    games = FastGames(pipes, np.full(len(pipes), level_gap(level)))
+    rules = make_env(level, **changes).unwrapped.config
+    pipes = np.array([pipes_from_seed(int(seed), max_pipes(rules) + 3) for seed in seeds])
+    games = FastGames(pipes, np.full(len(pipes), rules.pipe_gap), rules)
     scores, playing = np.zeros(len(pipes), dtype=int), np.arange(len(pipes))
     while len(playing):
         _, crashed, at_limit = games.step(policy(eyes.observation(games.observe())))

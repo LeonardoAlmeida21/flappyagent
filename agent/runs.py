@@ -95,16 +95,18 @@ def pick_phases(history: list[dict]) -> list[dict]:
 def runs_by_technique(level: str, runs_dir: Path = RUNS_DIR, recipe: int | None = None) -> dict[str, list[Path]]:
     """Os treinos de um nivel, agrupados por tecnica e pela ordem de TECHNIQUES.
 
-    Sem `recipe`, usa so os treinos feitos com a receita mais recente.
+    Sem `recipe`, usa a receita mais recente de cada tecnica.
     """
     found = [path.parent for path in sorted(Path(runs_dir).glob(f"*/{HISTORY}"))]
     found = [(run_dir, info) for run_dir in found if (info := load_info(run_dir))["level"] == level]
     if not found:
         raise RunError(f"Ainda nao ha treinos no nivel '{level}'.")
-    recipe = recipe or max(info["recipe"] for _, info in found)
+    latest: dict[str, int] = {}
+    for _, info in found:
+        latest[info["algo"]] = max(info["recipe"], latest.get(info["algo"], 0))
     groups: dict[str, list[Path]] = {}
     for run_dir, info in found:
-        if info["recipe"] == recipe:
+        if info["recipe"] == (recipe or latest[info["algo"]]):
             groups.setdefault(technique(info), []).append(run_dir)
     return {name: groups[name] for name in TECHNIQUES if name in groups}
 

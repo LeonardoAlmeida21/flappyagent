@@ -14,11 +14,14 @@ Policy = Callable[[np.ndarray], np.ndarray]
 
 
 def play_games(
-    policy: Policy, seeds: Iterable[int], level: str = "normal", view: str = "precisa"
+    policy: Policy, seeds: Iterable[int], level: str = "normal", view: str = "precisa", **changes
 ) -> list[int]:
-    """Joga uma partida por seed, todas ao mesmo tempo, e devolve os tubos passados."""
+    """Joga uma partida por seed, todas ao mesmo tempo, e devolve os tubos passados.
+
+    `changes`: outras regras do jogo, por exemplo gravity=2.75.
+    """
     eyes = make_env(level, view)  # transforma as observacoes de todos os jogos de uma vez
-    envs = [make_env(level).unwrapped for _ in seeds]
+    envs = [make_env(level, **changes).unwrapped for _ in seeds]
     observations = [env.reset(seed=int(seed))[0] for env, seed in zip(envs, seeds)]
     active = list(range(len(envs)))
     while active:

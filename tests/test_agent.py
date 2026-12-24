@@ -12,14 +12,14 @@ import numpy as np
 from agent import evolution
 from agent.env import LEVELS, VIEWS, make_env, precise_view
 from agent.evaluate import play_games, summarize
-from agent.fast import FastGames, FastVecEnv, level_gap, pipes_from_seed, play_fast
+from agent.fast import FastGames, FastVecEnv, level_gap, max_pipes, pipes_from_seed, play_fast
 from agent.players import load_policy
 from agent.exam import take_exam
 from agent.runs import (
     RunError, best_entry, champions, load_exam, load_history, load_info, pick_phases, runs_by_technique, save_exam,
     save_info,
 )
-from agent.train import evaluation_moments, train
+from agent.train import evaluation_moments, new_model, steady_brain, train
 
 
 def fixed_rule(observations):
@@ -90,6 +90,17 @@ class FastGameTests(unittest.TestCase):
             real = play_games(fixed_rule, range(40), level)
             self.assertEqual(play_fast(fixed_rule, range(40), level), real)
             self.assertGreater(max(real), 0)
+
+    def test_fast_evaluation_follows_other_rules(self):
+        from agent.rules import OTHER_RULES
+
+        self.assertEqual(max_pipes(), 111)
+        for changes in OTHER_RULES.values():
+            real = play_games(fixed_rule, range(20), "normal", **changes)
+            self.assertEqual(play_fast(fixed_rule, range(20), "normal", **changes), real)
+            self.assertLessEqual(max(real), max_pipes(make_env("normal", **changes).unwrapped.config))
+        faster = make_env("normal", game_speed=16.5).unwrapped.config
+        self.assertEqual(max(play_fast(fixed_rule, range(60), "normal", game_speed=16.5)), max_pipes(faster))
 
     def test_crash_only_points(self):
         envs = FastVecEnv(2, 110, "precisa", seed=0, crash_only=True)
@@ -190,6 +201,10 @@ class ComparisonTests(unittest.TestCase):
 
 
 class LevelTests(unittest.TestCase):
+    def test_other_rules_reach_the_game(self):
+        self.assertEqual(make_env("dificil", gravity=3).unwrapped.config.gravity, 3)
+        self.assertEqual(play_games(fixed_rule, range(3), "normal", gravity=30), [0] * 3)
+
     def test_hard_level_only_narrows_the_gap(self):
         normal, hard = make_env().unwrapped.config, make_env("dificil").unwrapped.config
         self.assertEqual((normal.pipe_gap, hard.pipe_gap), (150, 110))
@@ -202,13 +217,26 @@ class LevelTests(unittest.TestCase):
 class TechniqueTests(unittest.TestCase):
     def test_every_technique_trains_and_loads_back_the_same_player(self):
         one_generation = evolution.POPULATION * evolution.GAMES * evolution.STEPS
-        for algo, steps in (("ppo", 8192), ("dqn", 8192), ("evolucao", one_generation)):
+        for algo, steps in (("ppo", 16384), ("dqn", 8192), ("evolucao", one_generation)):
             with self.subTest(algo), tempfile.TemporaryDirectory() as folder:
                 run = train("t", steps, seed=1, evals=2, runs_dir=Path(folder), eval_games=5, algo=algo, level="dificil")
                 last = load_history(run)[-1]
                 self.assertEqual(last["steps"], steps)
                 scores = play_games(load_policy(run, last), range(1_000_000, 1_000_005), "dificil")
                 self.assertEqual(summarize(scores)["mean"], last["mean"])
+
+    def test_dqn_plays_with_the_average_brain_but_keeps_learning_with_the_latest(self):
+        import torch
+
+        model = new_model("dqn", 110, "precisa", 0)
+        with torch.no_grad():
+            for weights in model.q_net_target.parameters():
+                weights.fill_(0.25)
+        latest = [weights.clone() for weights in model.q_net.parameters()]
+        with steady_brain(model):
+            self.assertTrue(all((weights == 0.25).all() for weights in model.q_net.parameters()))
+        for before, after in zip(latest, model.q_net.parameters()):
+            self.assertTrue(torch.equal(before, after))
 
     def test_continuing_starts_from_the_best_agent(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -304,6 +332,44 @@ class WatchTests(unittest.TestCase):
                 self.assertTrue(all(panel.finished for panel in show.panels))
             finally:
                 show.close()
+
+    def test_you_play_against_the_agents(self):
+        from agent.watch import Show, versus_panels
+
+        with tempfile.TemporaryDirectory() as folder:
+            train("t", 4096, evals=1, runs_dir=Path(folder), eval_games=3, algo="evolucao")
+            show = Show(versus_panels("normal", Path(folder)), seed=5)
+            try:
+                you, rival = show.panels
+                self.assertEqual((you.title, rival.title), ("Tu", "Evolução"))
+                self.assertEqual([p.game.config.pipe_gap for p in show.panels], [150, 150])
+                show.advance()
+                self.assertEqual((you.game.steps, rival.game.steps), (0, 0))  # espera por ti
+                show.flap()
+                show.advance()
+                self.assertEqual((you.game.steps, rival.game.steps), (1, 1))
+                self.assertLess(you.game.bird.velocity_y, 0)  # saltou
+                speed = you.game.bird.velocity_y
+                show.advance()
+                self.assertGreater(you.game.bird.velocity_y, speed)  # so salta uma vez por tecla
+                show.draw()
+                show.restart(6)
+                self.assertTrue(show.waiting)
+            finally:
+                show.close()
+
+    def test_gif_has_the_right_length_and_no_menu(self):
+        from PIL import Image
+
+        from agent.gif import make_gif
+        from agent.watch import HEADER, PANEL, phase_panels
+
+        with tempfile.TemporaryDirectory() as folder:
+            run = train("t", timesteps=4096, seed=1, evals=1, runs_dir=Path(folder), eval_games=3)
+            path = make_gif(phase_panels(run), Path(folder) / "x.gif", seed=5, start=2, frames=6, width=300)
+            with Image.open(path) as image:
+                self.assertEqual((image.n_frames, image.width), (6, 300))
+                self.assertAlmostEqual(image.height / image.width, (HEADER + PANEL[1]) / (2 * PANEL[0] + 24), places=2)
 
 
 if __name__ == "__main__":

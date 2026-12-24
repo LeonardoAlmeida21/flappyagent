@@ -24,7 +24,8 @@ STYLES = {  # as versoes continuadas ficam com a cor da tecnica, a tracejado
     "Evolução continuado": ("#00b894", (0, (5, 2))),
     "Evolução": ("#00b894", "-"),
 }
-VERSIONS = [(1, "Primeira versão", "#b4b4b4"), (2, "Melhorada", "#8fbdf0"), (3, "Treino longo", BLUE)]
+VERSIONS = [(1, "Primeira versão", "#b4b4b4"), (2, "Melhorada", "#a9cdf5"), (3, "Treino longo", "#5b9fe8"),
+            (4, "Cérebro mais fundo", "#14508f")]
 INK, SECONDARY, GRID = "#191919", "#666666", "#e7e7e7"
 
 
@@ -120,10 +121,10 @@ def plot_versions(level: str, output: Path, runs_dir: Path = RUNS_DIR) -> Path:
             if not options:
                 continue
             means = max(([load_exam(run)["mean"] for run in runs] for runs in options), key=np.mean)
-            x = i + (side - 1) * 0.28
-            axis.bar(x, np.mean(means), width=0.26, color=colour, label=None if label in drawn else label)
+            x = i + (side - 1.5) * 0.23
+            axis.bar(x, np.mean(means), width=0.21, color=colour, label=None if label in drawn else label)
             drawn.add(label)
-            axis.plot(np.linspace(x - 0.07, x + 0.07, len(means)), means, "o", color=INK, markersize=4.5,
+            axis.plot(np.linspace(x - 0.06, x + 0.06, len(means)), means, "o", color=INK, markersize=4.5,
                       markeredgecolor="white", markeredgewidth=0.8)
             axis.annotate(f"{np.mean(means):.0f}", (x, max(means)), xytext=(0, 7), textcoords="offset points",
                           ha="center", color=INK, fontsize=11, weight="bold",
@@ -132,7 +133,7 @@ def plot_versions(level: str, output: Path, runs_dir: Path = RUNS_DIR) -> Path:
     axis.set_xlabel("Barra: média dos treinos. Pontos: cada treino.", color=SECONDARY, fontsize=9)
     axis.set_ylabel("Média de tubos em 500 jogos novos", color=SECONDARY)
     axis.set_ylim(0, 128)
-    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=3, frameon=False, labelcolor=SECONDARY)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=4, frameon=False, labelcolor=SECONDARY)
     axis.set_xlim(-0.55, len(ALGOS) - 0.45)
     return _save(figure, output, from_zero=False)
 

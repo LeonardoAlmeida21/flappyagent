@@ -1,4 +1,4 @@
-"""Mostra varios agentes a jogar lado a lado, com os mesmos tubos."""
+"""Mostra varios agentes a jogar lado a lado, com os mesmos tubos. Tambem podes jogar contra eles."""
 from __future__ import annotations
 
 import argparse
@@ -75,9 +75,26 @@ def technique_panels(level: str, runs_dir: Path = RUNS_DIR) -> list[Panel]:
     return panels
 
 
+class You:
+    """Um jogador humano: salta quando carregas na tecla."""
+
+    def __init__(self) -> None:
+        self.wants_to_flap = False
+
+    def __call__(self, observations: np.ndarray) -> np.ndarray:
+        action, self.wants_to_flap = int(self.wants_to_flap), False
+        return np.array([action])
+
+
+def versus_panels(level: str, runs_dir: Path = RUNS_DIR) -> list[Panel]:
+    """Tu contra os campeoes desse nivel."""
+    return [Panel("Tu", "ESPAÇO para saltar", You(), make_env(level)), *technique_panels(level, runs_dir)]
+
+
 class Show:
     def __init__(self, panels: list[Panel], seed: int) -> None:
         self.panels = panels
+        self.you = next((panel.policy for panel in panels if isinstance(panel.policy, You)), None)
         # Um ambiente so para desenhar: recebe o estado de cada jogo e pinta-o.
         self.painter = FlappyBirdEnv(render_mode="rgb_array")
         self.painter._ensure_pygame()
@@ -92,10 +109,16 @@ class Show:
         self.restart(seed)
 
     def restart(self, seed: int) -> None:
+        self.waiting = self.you is not None  # contigo a jogar, so comeca no primeiro salto
         for panel in self.panels:
             panel.restart(seed)
 
+    def flap(self) -> None:
+        self.waiting, self.you.wants_to_flap = False, True
+
     def advance(self) -> None:
+        if self.waiting:
+            return
         for panel in self.panels:
             panel.advance()
 
@@ -112,7 +135,10 @@ class Show:
             pipes = "1 tubo" if panel.game.score == 1 else f"{panel.game.score} tubos"
             self.painter._draw_frame(pygame, overlay_text=ending, subtext=pipes)
             self.screen.blit(pygame.transform.smoothscale(self.painter._screen, PANEL), (x, HEADER))
-        controls = f"ESPAÇO: outro jogo   |   ↑ ↓: velocidade ({SPEEDS[self.speed]}x)   |   ESC: sair"
+        if self.you:
+            controls = "ESPAÇO: saltar   |   ENTER: outro jogo   |   ESC: sair"
+        else:
+            controls = f"ESPAÇO: outro jogo   |   ↑ ↓: velocidade ({SPEEDS[self.speed]}x)   |   ESC: sair"
         self._text(self.small_font, controls, GREY, self.screen.get_width() / 2, HEADER + PANEL[1] + FOOTER / 2)
         return self.screen
 
@@ -128,11 +154,15 @@ class Show:
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE:
                         return
-                    if event.key == pygame.K_SPACE:
+                    if self.you and event.key in (pygame.K_SPACE, pygame.K_UP):
+                        self.flap()
+                    elif event.key == (pygame.K_RETURN if self.you else pygame.K_SPACE):
                         self.restart(random.randrange(1_000_000_000))
-                    if event.key == pygame.K_UP:
+                    elif self.you:
+                        pass
+                    elif event.key == pygame.K_UP:
                         self.speed = min(self.speed + 1, len(SPEEDS) - 1)
-                    if event.key == pygame.K_DOWN:
+                    elif event.key == pygame.K_DOWN:
                         self.speed = max(self.speed - 1, 0)
             for _ in range(SPEEDS[self.speed]):
                 self.advance()
@@ -148,10 +178,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Ve varios agentes lado a lado.")
     parser.add_argument("--name", default="treino-1", help="mostra quatro fases deste treino")
     parser.add_argument("--compare", choices=list(LEVELS), help="mostra o melhor de cada tecnica neste nivel")
+    parser.add_argument("--play", choices=list(LEVELS), help="joga tu contra os campeoes neste nivel")
     parser.add_argument("--seed", type=int, default=7, help="escolhe os tubos do primeiro jogo")
     args = parser.parse_args()
     try:
-        panels = technique_panels(args.compare) if args.compare else phase_panels(RUNS_DIR / args.name)
+        if args.play:
+            panels = versus_panels(args.play)
+        elif args.compare:
+            panels = technique_panels(args.compare)
+        else:
+            panels = phase_panels(RUNS_DIR / args.name)
         show = Show(panels, args.seed)
     except RunError as error:
         sys.exit(str(error))

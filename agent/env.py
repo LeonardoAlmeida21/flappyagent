@@ -12,6 +12,8 @@ from game.env import FlappyBirdEnv
 LEVELS = {
     "normal": {},
     "dificil": {"pipe_gap": 110},  # abertura de 110 em vez de 150
+    # Quem so ve o proximo tubo nao consegue passar dos 86,5 tubos de media, nem a jogar na perfeicao.
+    "impossivel": {"pipe_gap": 90},
 }
 
 # basica: as alturas do passaro e da abertura, em separado.
@@ -46,5 +48,6 @@ class AgentView(gym.ObservationWrapper):
         return self._see(observation)
 
 
-def make_env(level: str = "normal", view: str = "precisa") -> gym.Env:
-    return AgentView(FlappyBirdEnv(GameConfig(**LEVELS[level])), view)
+def make_env(level: str = "normal", view: str = "precisa", **changes) -> gym.Env:
+    """`changes`: outras regras do jogo, por exemplo gravity=2.75."""
+    return AgentView(FlappyBirdEnv(GameConfig(**{**LEVELS[level], **changes})), view)

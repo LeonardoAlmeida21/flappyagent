@@ -1,0 +1,551 @@
+[
+  {
+    "steps": 0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 5,
+    "checkpoint": "agent_000000000.zip"
+  },
+  {
+    "steps": 16384,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 9,
+    "checkpoint": "agent_000016384.zip"
+  },
+  {
+    "steps": 32768,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 10,
+    "checkpoint": "agent_000032768.zip"
+  },
+  {
+    "steps": 65536,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 11,
+    "checkpoint": "agent_000065536.zip"
+  },
+  {
+    "steps": 98304,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 17,
+    "checkpoint": "agent_000098304.zip"
+  },
+  {
+    "steps": 147456,
+    "mean": 0.035,
+    "median": 0.0,
+    "min": 0,
+    "max": 4,
+    "seconds": 27,
+    "checkpoint": "agent_000147456.zip"
+  },
+  {
+    "steps": 212992,
+    "mean": 1.878,
+    "median": 2.0,
+    "min": 0,
+    "max": 13,
+    "seconds": 43,
+    "checkpoint": "agent_000212992.zip"
+  },
+  {
+    "steps": 278528,
+    "mean": 2.505,
+    "median": 2.0,
+    "min": 0,
+    "max": 16,
+    "seconds": 60,
+    "checkpoint": "agent_000278528.zip"
+  },
+  {
+    "steps": 360448,
+    "mean": 3.07,
+    "median": 2.0,
+    "min": 0,
+    "max": 21,
+    "seconds": 82,
+    "checkpoint": "agent_000360448.zip"
+  },
+  {
+    "steps": 458752,
+    "mean": 4.157,
+    "median": 3.0,
+    "min": 0,
+    "max": 28,
+    "seconds": 107,
+    "checkpoint": "agent_000458752.zip"
+  },
+  {
+    "steps": 557056,
+    "mean": 4.686,
+    "median": 3.0,
+    "min": 0,
+    "max": 50,
+    "seconds": 129,
+    "checkpoint": "agent_000557056.zip"
+  },
+  {
+    "steps": 688128,
+    "mean": 6.294,
+    "median": 4.0,
+    "min": 0,
+    "max": 62,
+    "seconds": 156,
+    "checkpoint": "agent_000688128.zip"
+  },
+  {
+    "steps": 802816,
+    "mean": 7.674,
+    "median": 5.0,
+    "min": 0,
+    "max": 84,
+    "seconds": 186,
+    "checkpoint": "agent_000802816.zip"
+  },
+  {
+    "steps": 950272,
+    "mean": 7.274,
+    "median": 5.0,
+    "min": 0,
+    "max": 60,
+    "seconds": 210,
+    "checkpoint": "agent_000950272.zip"
+  },
+  {
+    "steps": 1097728,
+    "mean": 6.89,
+    "median": 5.0,
+    "min": 0,
+    "max": 46,
+    "seconds": 239,
+    "checkpoint": "agent_001097728.zip"
+  },
+  {
+    "steps": 1261568,
+    "mean": 6.522,
+    "median": 5.0,
+    "min": 0,
+    "max": 43,
+    "seconds": 264,
+    "checkpoint": "agent_001261568.zip"
+  },
+  {
+    "steps": 1425408,
+    "mean": 9.479,
+    "median": 6.0,
+    "min": 0,
+    "max": 68,
+    "seconds": 299,
+    "checkpoint": "agent_001425408.zip"
+  },
+  {
+    "steps": 1605632,
+    "mean": 9.76,
+    "median": 7.0,
+    "min": 0,
+    "max": 67,
+    "seconds": 326,
+    "checkpoint": "agent_001605632.zip"
+  },
+  {
+    "steps": 1802240,
+    "mean": 8.83,
+    "median": 6.0,
+    "min": 0,
+    "max": 72,
+    "seconds": 362,
+    "checkpoint": "agent_001802240.zip"
+  },
+  {
+    "steps": 2015232,
+    "mean": 8.635,
+    "median": 6.0,
+    "min": 0,
+    "max": 59,
+    "seconds": 395,
+    "checkpoint": "agent_002015232.zip"
+  },
+  {
+    "steps": 2228224,
+    "mean": 10.811,
+    "median": 7.0,
+    "min": 0,
+    "max": 76,
+    "seconds": 435,
+    "checkpoint": "agent_002228224.zip"
+  },
+  {
+    "steps": 2457600,
+    "mean": 7.276,
+    "median": 5.0,
+    "min": 0,
+    "max": 54,
+    "seconds": 476,
+    "checkpoint": "agent_002457600.zip"
+  },
+  {
+    "steps": 2703360,
+    "mean": 7.469,
+    "median": 5.0,
+    "min": 0,
+    "max": 46,
+    "seconds": 527,
+    "checkpoint": "agent_002703360.zip"
+  },
+  {
+    "steps": 2949120,
+    "mean": 10.845,
+    "median": 7.5,
+    "min": 0,
+    "max": 111,
+    "seconds": 606,
+    "checkpoint": "agent_002949120.zip"
+  },
+  {
+    "steps": 3211264,
+    "mean": 10.478,
+    "median": 7.0,
+    "min": 0,
+    "max": 82,
+    "seconds": 681,
+    "checkpoint": "agent_003211264.zip"
+  },
+  {
+    "steps": 3473408,
+    "mean": 8.869,
+    "median": 6.0,
+    "min": 0,
+    "max": 47,
+    "seconds": 741,
+    "checkpoint": "agent_003473408.zip"
+  },
+  {
+    "steps": 3768320,
+    "mean": 11.773,
+    "median": 8.0,
+    "min": 0,
+    "max": 82,
+    "seconds": 839,
+    "checkpoint": "agent_003768320.zip"
+  },
+  {
+    "steps": 4063232,
+    "mean": 12.227,
+    "median": 8.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 921,
+    "checkpoint": "agent_004063232.zip"
+  },
+  {
+    "steps": 4358144,
+    "mean": 13.331,
+    "median": 9.0,
+    "min": 0,
+    "max": 102,
+    "seconds": 1000,
+    "checkpoint": "agent_004358144.zip"
+  },
+  {
+    "steps": 4685824,
+    "mean": 10.097,
+    "median": 7.0,
+    "min": 0,
+    "max": 60,
+    "seconds": 1078,
+    "checkpoint": "agent_004685824.zip"
+  },
+  {
+    "steps": 5013504,
+    "mean": 10.99,
+    "median": 8.0,
+    "min": 0,
+    "max": 89,
+    "seconds": 1167,
+    "checkpoint": "agent_005013504.zip"
+  },
+  {
+    "steps": 5341184,
+    "mean": 11.082,
+    "median": 8.0,
+    "min": 0,
+    "max": 73,
+    "seconds": 1264,
+    "checkpoint": "agent_005341184.zip"
+  },
+  {
+    "steps": 5701632,
+    "mean": 12.615,
+    "median": 9.0,
+    "min": 0,
+    "max": 75,
+    "seconds": 1367,
+    "checkpoint": "agent_005701632.zip"
+  },
+  {
+    "steps": 6062080,
+    "mean": 11.964,
+    "median": 8.0,
+    "min": 0,
+    "max": 75,
+    "seconds": 1498,
+    "checkpoint": "agent_006062080.zip"
+  },
+  {
+    "steps": 6422528,
+    "mean": 13.783,
+    "median": 9.0,
+    "min": 0,
+    "max": 75,
+    "seconds": 1620,
+    "checkpoint": "agent_006422528.zip"
+  },
+  {
+    "steps": 6815744,
+    "mean": 12.787,
+    "median": 9.0,
+    "min": 0,
+    "max": 80,
+    "seconds": 1739,
+    "checkpoint": "agent_006815744.zip"
+  },
+  {
+    "steps": 7208960,
+    "mean": 12.898,
+    "median": 9.0,
+    "min": 1,
+    "max": 91,
+    "seconds": 1894,
+    "checkpoint": "agent_007208960.zip"
+  },
+  {
+    "steps": 7618560,
+    "mean": 12.716,
+    "median": 9.0,
+    "min": 0,
+    "max": 102,
+    "seconds": 2032,
+    "checkpoint": "agent_007618560.zip"
+  },
+  {
+    "steps": 8028160,
+    "mean": 13.58,
+    "median": 9.0,
+    "min": 0,
+    "max": 110,
+    "seconds": 2182,
+    "checkpoint": "agent_008028160.zip"
+  },
+  {
+    "steps": 8454144,
+    "mean": 14.425,
+    "median": 10.0,
+    "min": 0,
+    "max": 106,
+    "seconds": 2327,
+    "checkpoint": "agent_008454144.zip"
+  },
+  {
+    "steps": 8896512,
+    "mean": 14.167,
+    "median": 9.0,
+    "min": 0,
+    "max": 102,
+    "seconds": 2472,
+    "checkpoint": "agent_008896512.zip"
+  },
+  {
+    "steps": 9355264,
+    "mean": 13.403,
+    "median": 10.0,
+    "min": 1,
+    "max": 85,
+    "seconds": 2634,
+    "checkpoint": "agent_009355264.zip"
+  },
+  {
+    "steps": 9814016,
+    "mean": 15.437,
+    "median": 10.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 2790,
+    "checkpoint": "agent_009814016.zip"
+  },
+  {
+    "steps": 10272768,
+    "mean": 15.311,
+    "median": 10.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 2962,
+    "checkpoint": "agent_010272768.zip"
+  },
+  {
+    "steps": 10764288,
+    "mean": 15.776,
+    "median": 11.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 3192,
+    "checkpoint": "agent_010764288.zip"
+  },
+  {
+    "steps": 11255808,
+    "mean": 15.687,
+    "median": 11.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 3399,
+    "checkpoint": "agent_011255808.zip"
+  },
+  {
+    "steps": 11763712,
+    "mean": 16.101,
+    "median": 11.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 3594,
+    "checkpoint": "agent_011763712.zip"
+  },
+  {
+    "steps": 12288000,
+    "mean": 16.923,
+    "median": 12.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 3776,
+    "checkpoint": "agent_012288000.zip"
+  },
+  {
+    "steps": 12812288,
+    "mean": 16.144,
+    "median": 12.0,
+    "min": 1,
+    "max": 99,
+    "seconds": 3950,
+    "checkpoint": "agent_012812288.zip"
+  },
+  {
+    "steps": 13352960,
+    "mean": 16.43,
+    "median": 11.0,
+    "min": 0,
+    "max": 106,
+    "seconds": 4095,
+    "checkpoint": "agent_013352960.zip"
+  },
+  {
+    "steps": 13893632,
+    "mean": 16.309,
+    "median": 12.0,
+    "min": 0,
+    "max": 104,
+    "seconds": 4250,
+    "checkpoint": "agent_013893632.zip"
+  },
+  {
+    "steps": 14450688,
+    "mean": 17.121,
+    "median": 12.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 4397,
+    "checkpoint": "agent_014450688.zip"
+  },
+  {
+    "steps": 15024128,
+    "mean": 17.844,
+    "median": 12.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 4547,
+    "checkpoint": "agent_015024128.zip"
+  },
+  {
+    "steps": 15613952,
+    "mean": 16.746,
+    "median": 11.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 4701,
+    "checkpoint": "agent_015613952.zip"
+  },
+  {
+    "steps": 16203776,
+    "mean": 16.916,
+    "median": 12.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 4861,
+    "checkpoint": "agent_016203776.zip"
+  },
+  {
+    "steps": 16809984,
+    "mean": 17.145,
+    "median": 12.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 5023,
+    "checkpoint": "agent_016809984.zip"
+  },
+  {
+    "steps": 17432576,
+    "mean": 18.136,
+    "median": 12.0,
+    "min": 1,
+    "max": 110,
+    "seconds": 5192,
+    "checkpoint": "agent_017432576.zip"
+  },
+  {
+    "steps": 18055168,
+    "mean": 17.059,
+    "median": 12.0,
+    "min": 1,
+    "max": 110,
+    "seconds": 5358,
+    "checkpoint": "agent_018055168.zip"
+  },
+  {
+    "steps": 18694144,
+    "mean": 17.182,
+    "median": 12.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 5582,
+    "checkpoint": "agent_018694144.zip"
+  },
+  {
+    "steps": 19349504,
+    "mean": 17.119,
+    "median": 12.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 5776,
+    "checkpoint": "agent_019349504.zip"
+  },
+  {
+    "steps": 20004864,
+    "mean": 16.861,
+    "median": 12.0,
+    "min": 1,
+    "max": 111,
+    "seconds": 5949,
+    "checkpoint": "agent_020004864.zip"
+  }
+]
