@@ -1,0 +1,9 @@
+{
+  "mean": 19.242,
+  "median": 13.0,
+  "min": 0,
+  "max": 111,
+  "finished": 0.012,
+  "games": 500,
+  "checkpoint": "agent_000577800.npz"
+}

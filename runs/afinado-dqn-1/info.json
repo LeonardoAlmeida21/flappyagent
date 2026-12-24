@@ -1,0 +1,9 @@
+{
+  "algo": "dqn",
+  "level": "dificil",
+  "view": "precisa",
+  "recipe": 3,
+  "seed": 21,
+  "timesteps": 8000000,
+  "from_run": "longo-dqn-1"
+}

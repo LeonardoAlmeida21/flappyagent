@@ -1,0 +1,236 @@
+[
+  {
+    "steps": 0,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 4,
+    "checkpoint": "agent_000000000.zip"
+  },
+  {
+    "steps": 3200,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 4,
+    "checkpoint": "agent_000003200.zip"
+  },
+  {
+    "steps": 12800,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 13,
+    "checkpoint": "agent_000012800.zip"
+  },
+  {
+    "steps": 28800,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 33,
+    "checkpoint": "agent_000028800.zip"
+  },
+  {
+    "steps": 51200,
+    "mean": 0.06,
+    "median": 0.0,
+    "min": 0,
+    "max": 1,
+    "seconds": 65,
+    "checkpoint": "agent_000051200.zip"
+  },
+  {
+    "steps": 80000,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 100,
+    "checkpoint": "agent_000080000.zip"
+  },
+  {
+    "steps": 115200,
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0,
+    "seconds": 135,
+    "checkpoint": "agent_000115200.zip"
+  },
+  {
+    "steps": 156800,
+    "mean": 0.77,
+    "median": 1.0,
+    "min": 0,
+    "max": 4,
+    "seconds": 181,
+    "checkpoint": "agent_000156800.zip"
+  },
+  {
+    "steps": 204800,
+    "mean": 11.49,
+    "median": 8.0,
+    "min": 0,
+    "max": 48,
+    "seconds": 237,
+    "checkpoint": "agent_000204800.zip"
+  },
+  {
+    "steps": 259200,
+    "mean": 20.6,
+    "median": 15.5,
+    "min": 0,
+    "max": 74,
+    "seconds": 299,
+    "checkpoint": "agent_000259200.zip"
+  },
+  {
+    "steps": 320000,
+    "mean": 15.81,
+    "median": 11.0,
+    "min": 0,
+    "max": 63,
+    "seconds": 365,
+    "checkpoint": "agent_000320000.zip"
+  },
+  {
+    "steps": 387200,
+    "mean": 22.34,
+    "median": 17.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 439,
+    "checkpoint": "agent_000387200.zip"
+  },
+  {
+    "steps": 460800,
+    "mean": 21.37,
+    "median": 13.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 518,
+    "checkpoint": "agent_000460800.zip"
+  },
+  {
+    "steps": 540800,
+    "mean": 21.94,
+    "median": 13.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 603,
+    "checkpoint": "agent_000540800.zip"
+  },
+  {
+    "steps": 627200,
+    "mean": 18.0,
+    "median": 9.5,
+    "min": 0,
+    "max": 111,
+    "seconds": 698,
+    "checkpoint": "agent_000627200.zip"
+  },
+  {
+    "steps": 720000,
+    "mean": 21.82,
+    "median": 17.5,
+    "min": 0,
+    "max": 88,
+    "seconds": 795,
+    "checkpoint": "agent_000720000.zip"
+  },
+  {
+    "steps": 819200,
+    "mean": 3.37,
+    "median": 2.0,
+    "min": 0,
+    "max": 18,
+    "seconds": 901,
+    "checkpoint": "agent_000819200.zip"
+  },
+  {
+    "steps": 924800,
+    "mean": 25.85,
+    "median": 17.5,
+    "min": 0,
+    "max": 111,
+    "seconds": 1018,
+    "checkpoint": "agent_000924800.zip"
+  },
+  {
+    "steps": 1036800,
+    "mean": 40.67,
+    "median": 27.5,
+    "min": 0,
+    "max": 111,
+    "seconds": 1116,
+    "checkpoint": "agent_001036800.zip"
+  },
+  {
+    "steps": 1155200,
+    "mean": 27.86,
+    "median": 16.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 1212,
+    "checkpoint": "agent_001155200.zip"
+  },
+  {
+    "steps": 1280000,
+    "mean": 44.73,
+    "median": 36.5,
+    "min": 0,
+    "max": 111,
+    "seconds": 1310,
+    "checkpoint": "agent_001280000.zip"
+  },
+  {
+    "steps": 1411200,
+    "mean": 23.04,
+    "median": 15.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 1414,
+    "checkpoint": "agent_001411200.zip"
+  },
+  {
+    "steps": 1548800,
+    "mean": 19.04,
+    "median": 12.0,
+    "min": 0,
+    "max": 105,
+    "seconds": 1489,
+    "checkpoint": "agent_001548800.zip"
+  },
+  {
+    "steps": 1692800,
+    "mean": 36.16,
+    "median": 24.0,
+    "min": 0,
+    "max": 111,
+    "seconds": 1564,
+    "checkpoint": "agent_001692800.zip"
+  },
+  {
+    "steps": 1843200,
+    "mean": 13.95,
+    "median": 8.0,
+    "min": 0,
+    "max": 87,
+    "seconds": 1640,
+    "checkpoint": "agent_001843200.zip"
+  },
+  {
+    "steps": 2000000,
+    "mean": 25.07,
+    "median": 19.0,
+    "min": 1,
+    "max": 96,
+    "seconds": 1720,
+    "checkpoint": "agent_002000000.zip"
+  }
+]

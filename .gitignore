@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+
+# Notas e atalhos pessoais
+PLAN.md
+Plano.docx
+*.lnk
+docs/
+
+# O jogo original: https://github.com/LeonMarqs/Flappy-bird-python
+Flappy-bird-python/
+
+# So vao para o GitHub as copias dos agentes que agent.watch mostra
+runs/teste-curto-*/
+runs/*/agent_*
+Thumbs.db

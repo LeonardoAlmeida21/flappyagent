@@ -1,0 +1,9 @@
+{
+  "algo": "evolucao",
+  "level": "dificil",
+  "view": "precisa",
+  "recipe": 3,
+  "seed": 11,
+  "timesteps": 4500000000,
+  "from_run": "melhorado-evolucao-3"
+}

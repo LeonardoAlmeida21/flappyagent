@@ -1,0 +1,9 @@
+{
+  "mean": 104.158,
+  "median": 111.0,
+  "min": 2,
+  "max": 111,
+  "finished": 0.884,
+  "games": 500,
+  "checkpoint": "agent_012288000.zip"
+}

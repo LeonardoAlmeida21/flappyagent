@@ -1,0 +1,7 @@
+{
+  "algo": "evolucao",
+  "level": "dificil",
+  "seed": 3,
+  "timesteps": 1000000,
+  "from_run": null
+}
